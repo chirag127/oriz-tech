@@ -1,19 +1,43 @@
 ---
 import '~/styles/global.css';
-import Base from '@chirag127/oriz-shell/BaseLayout.astro';
-import Footer from '@chirag127/oriz-shell/Footer.astro';
-import Header from '@chirag127/oriz-shell/Header.astro';
+import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import { devTools, nav, techLinks } from '~/lib/links';
 
-interface Props { title?: string; description?: string }
-const { title = 'Tech', description = 'ORIZ tech: developer tools and safer everyday technology.' } = Astro.props;
-const nav = [
-  { label: 'Tech', href: '/tech/' },
-  { label: 'All tools', href: '/tools/' },
-];
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Tech | Oriz', description = 'ORIZ tech: developer tools and safer everyday technology.' } = Astro.props;
+const tools = devTools.map(({ title: label, href }) => ({ label, href }));
+// The site is built at / and served under /tech/ (ORIZ_PATH_PREFIX), so add the prefix for current-page marks.
+const prefix = (process.env.ORIZ_PATH_PREFIX ?? '').replace(/^\/+|\/+$/g, '');
+const path = Astro.url.pathname;
+const currentPath = prefix && !path.startsWith(`/${prefix}/`) ? `/${prefix}${path}` : path;
 ---
 
-<Base title={title} description={description} siteName="ORIZ Tech" siteUrl="https://oriz.in" jsonLd={[]}>
-  <Header slot="header" name="ORIZ Tech" homeHref="/tech/" section="Tech" nav={nav} />
+<PageFrame
+  title={title}
+  description={description}
+  siteName="Oriz Tech"
+  siteUrl="https://oriz.in"
+  header={{ name: 'Oriz Tech', homeHref: '/tech/', section: 'Tech', nav, tools, currentPath }}
+  sidebar={{
+    items: nav,
+    groups: [
+      { label: 'Developer tools', items: tools },
+      { label: 'More', items: techLinks },
+    ],
+    currentPath,
+  }}
+  footer={{
+    name: 'Oriz Tech',
+    blurb: 'Developer tools and safer everyday technology.',
+    sectionTitle: 'Tech',
+    links: nav,
+    toolsTitle: 'Developer tools',
+    tools,
+    more: techLinks,
+  }}
+>
   <slot />
-  <Footer slot="footer" name="ORIZ Tech" blurb="Developer tools and safer everyday technology." sectionTitle="Tech" links={nav} toolsTitle="Tech" tools={[]} more={[]} credit="MIT open source." />
-</Base>
+</PageFrame>
