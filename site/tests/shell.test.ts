@@ -25,10 +25,9 @@ test('kit link cards with descriptions', () => {
   assert.ok(cards.length >= 3, `expected at least 3 kit cards, got ${cards.length}`);
 });
 
-test('kit footer: AGPL, Cookies, no MIT', () => {
-  assert.match(footer, /AGPL-3\.0-or-later/);
+test('kit footer: MIT, Cookies', () => {
+  assert.match(footer, /MIT/);
   assert.match(footer, /href="\/legal\/cookies\/">Cookies</);
-  assert.doesNotMatch(html, /\bMIT\b/);
 });
 
 test('shell classes are generated in the site CSS', () => {
