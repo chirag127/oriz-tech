@@ -3,12 +3,47 @@ import CardGrid from '@chirag127/oriz-shell/CardGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { devTools } from '~/lib/links';
 
-const cards = devTools.map((item) => ({ ...item, arrow: true }));
+const groups = [
+  { id: 'build', title: 'Build & debug', description: 'Format data, compare text and work with everyday developer formats.' },
+  { id: 'web', title: 'Publish for the web', description: 'Prepare metadata, previews and links for your website.' },
+  { id: 'security', title: 'Security & hashes', description: 'Work with passwords, encryption and checksums on your device.' },
+].map((group) => ({
+  ...group,
+  cards: devTools.filter((tool) => tool.group === group.id).map(({ group: _, ...tool }) => ({ ...tool, arrow: true })),
+}));
 ---
 
-<BaseLayout title="Tech | Oriz">
-  <h1 class="text-3xl font-bold tracking-tight text-balance">Tech</h1>
-  <p class="mt-2 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground">Developer tools and safer everyday technology. Every tool runs in your browser.</p>
-  <h2 class="mt-8 mb-4 text-xl font-semibold text-balance">Developer tools</h2>
-  <CardGrid items={cards} label="Developer tools" />
+<BaseLayout title="Tech | Oriz" description="Find browser-based developer, web and security tools by task.">
+  <div class="tech-hub">
+    <header class="tech-intro">
+      <p class="tech-eyebrow">Browser-based tools</p>
+      <h1>Tech</h1>
+      <p class="tech-lead">A useful tool for the task in front of you.</p>
+      <p class="tech-summary">Format JSON, prepare a website or generate a hash. Choose a collection below; every destination opens an existing Oriz tool page.</p>
+      <a class="tech-action" href="/tools/">Browse all Oriz tools <span aria-hidden="true">→</span></a>
+    </header>
+
+    <nav class="tech-jump" aria-label="Tool groups">
+      <span>Jump to</span>
+      {groups.map((group) => <a href={`#${group.id}`}>{group.title}</a>)}
+    </nav>
+
+    <div class="tech-groups">
+      {groups.map((group) => (
+        <section aria-labelledby={group.id}>
+          <div class="tech-group-heading">
+            <h2 id={group.id} tabindex="-1">{group.title}</h2>
+            <p>{group.description}</p>
+          </div>
+          <CardGrid items={group.cards} cols={group.id === 'build' ? 3 : 2} label={group.title} />
+        </section>
+      ))}
+    </div>
+
+    <aside class="tech-note" aria-label="Choosing a tool">
+      <h2>Not sure where to start?</h2>
+      <p>Open Developer tools for a collection of common utilities, or choose a dedicated formatter or hash generator for a focused task.</p>
+      <a href="/tools/dev/">Open Developer tools <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
 </BaseLayout>

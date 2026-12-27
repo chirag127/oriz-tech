@@ -1,2 +1,154 @@
 @import '@chirag127/oriz-design/globals.css';
 @import '@chirag127/oriz-shell/shell.css';
+
+.tech-hub {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tech-hub :where(h1, h2) {
+  text-wrap: balance;
+  scroll-margin-block-start: 1.5rem;
+}
+
+.tech-intro {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--muted);
+}
+
+.tech-eyebrow {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tech-intro h1 {
+  margin-top: 0.5rem;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.tech-lead {
+  margin-top: 1rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.tech-summary {
+  max-width: 65ch;
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.tech-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+}
+
+.tech-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tech-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  margin-block: 1.5rem 2rem;
+}
+
+.tech-jump > span {
+  padding-inline-end: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.tech-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.tech-jump a:hover {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+
+.tech-groups {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.tech-group-heading {
+  margin-bottom: 1rem;
+}
+
+.tech-group-heading h2,
+.tech-note h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.tech-group-heading p,
+.tech-note p {
+  max-width: 65ch;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.tech-note {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.tech-note a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tech-note a:hover {
+  color: var(--foreground);
+}
+
+.tech-hub a {
+  touch-action: manipulation;
+}
+
+.tech-hub :where(a, [tabindex]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}

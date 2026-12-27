@@ -9,10 +9,10 @@ interface Props {
 }
 const { title = 'Tech | Oriz', description = 'ORIZ tech: developer tools and safer everyday technology.' } = Astro.props;
 const tools = devTools.map(({ title: label, href }) => ({ label, href }));
-// The site is built at / and served under /tech/ (ORIZ_PATH_PREFIX), so add the prefix for current-page marks.
-const prefix = (process.env.ORIZ_PATH_PREFIX ?? '').replace(/^\/+|\/+$/g, '');
+// The local build has no Astro base; use the deployed route even without an environment override.
+const prefix = (process.env.ORIZ_PATH_PREFIX?.trim() || '/tech').replace(/^\/+|\/+$/g, '');
 const path = Astro.url.pathname;
-const currentPath = prefix && !path.startsWith(`/${prefix}/`) ? `/${prefix}${path}` : path;
+const currentPath = prefix && path !== `/${prefix}` && !path.startsWith(`/${prefix}/`) ? `/${prefix}${path}` : path;
 ---
 
 <PageFrame

@@ -7,17 +7,28 @@ import { test } from 'node:test';
 
 const out = join(import.meta.dirname, '..', 'out');
 const html = readFileSync(join(out, 'index.html'), 'utf8');
-const header = html.match(/<header data-oriz-header[\s\S]*?<\/header>/)?.[0] ?? '';
+const header = html.match(/<header\b[^>]*\bdata-oriz-header[\s\S]*?<\/header>/)?.[0] ?? '';
 const footer = html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? '';
 
 test('kit header: no pills, current page marked', () => {
   assert.ok(header.length > 0, 'kit header missing');
   assert.doesNotMatch(header, /rounded-full/);
-  assert.match(header, /<a href="\/tech\/" aria-current="page"/);
+  const sections = header.match(/<nav\b[^>]*\baria-label="Sections"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  const techLink = [...sections.matchAll(/<a\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .find((tag) => /\bhref="\/tech\/"/.test(tag));
+  assert.ok(techLink, 'Tech section link missing');
+  assert.match(techLink, /\baria-current="page"/, 'Tech section link must mark the current page');
 });
 
-test('kit sidebar on the left', () => {
-  assert.match(html, /<nav aria-label="Sidebar" class="hidden w-56 shrink-0 border-r p-3 md:block"/);
+test('kit sidebar marks the current Tech page', () => {
+  const sidebar = html.match(/<nav\b[^>]*\baria-label="Sidebar"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.ok(sidebar, 'kit sidebar missing');
+  const techLink = [...sidebar.matchAll(/<a\b[^>]*>/g)]
+    .map(([tag]) => tag)
+    .find((tag) => /\bhref="\/tech\/"/.test(tag));
+  assert.ok(techLink, 'Tech sidebar link missing');
+  assert.match(techLink, /\baria-current="page"/, 'Tech sidebar link must mark the current page');
 });
 
 test('kit link cards with descriptions', () => {
@@ -27,7 +38,7 @@ test('kit link cards with descriptions', () => {
 
 test('kit footer: MIT, Cookies', () => {
   assert.match(footer, /MIT/);
-  assert.match(footer, /href="\/legal\/cookies\/">Cookies</);
+  assert.match(footer, /<a\b(?=[^>]*\bhref="\/legal\/cookies\/")[^>]*>Cookies<\/a>/);
 });
 
 test('shell classes are generated in the site CSS', () => {
