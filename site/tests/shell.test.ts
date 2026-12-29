@@ -37,7 +37,9 @@ test('kit link cards with descriptions', () => {
 });
 
 test('kit footer: MIT, Cookies', () => {
-  assert.match(footer, /MIT/);
+  assert.match(footer, /href="\/"[^>]*>Oriz home<\/a>/);
+  assert.match(footer, /© \d{4} Oriz by Chirag Singhal\. Open source under/);
+  assert.match(footer, /href="https:\/\/github\.com\/chirag127\/oriz-tech"[^>]*>MIT<\/a>/);
   assert.match(footer, /<a\b(?=[^>]*\bhref="\/legal\/cookies\/")[^>]*>Cookies<\/a>/);
 });
 

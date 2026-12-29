@@ -1,6 +1,6 @@
 ---
 import '~/styles/global.css';
-import PageFrame from '@chirag127/oriz-shell/PageFrame.astro';
+import PageFrame from '@chirag127/oriz-astro/PageFrame.astro';
 import { devTools, nav, techLinks } from '~/lib/links';
 
 interface Props {
@@ -20,7 +20,7 @@ const currentPath = prefix && path !== `/${prefix}` && !path.startsWith(`/${pref
   description={description}
   siteName="Oriz Tech"
   siteUrl="https://oriz.in"
-  header={{ name: 'Oriz Tech', homeHref: '/tech/', section: 'Tech', nav, tools, currentPath }}
+  header={{ name: 'Oriz Tech', homeHref: '/tech/', nav, tools, currentPath }}
   sidebar={{
     items: nav,
     groups: [
@@ -30,6 +30,15 @@ const currentPath = prefix && path !== `/${prefix}` && !path.startsWith(`/${pref
     currentPath,
   }}
   footer={{
+    home: { label: 'Oriz home', href: '/' },
+    copyright: `© ${new Date().getFullYear()} Oriz by Chirag Singhal. Open source under `,
+    sourceHref: 'https://github.com/chirag127/oriz-tech',
+    legal: [
+        { label: 'Privacy policy', href: '/legal/privacy/' },
+        { label: 'Terms of use', href: '/legal/terms/' },
+        { label: 'Cookies', href: '/legal/cookies/' },
+      ],
+      license: 'MIT',
     name: 'Oriz Tech',
     blurb: 'Developer tools and safer everyday technology.',
     sectionTitle: 'Tech',
